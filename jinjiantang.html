@@ -134,8 +134,9 @@
     .hero-crowd {
       position: absolute;
       inset: auto 0 0;
-      height: 7rem;
+      height: 8rem;
       overflow: hidden;
+      background: linear-gradient(to top, #F7F1E8, rgba(247, 241, 232, .86) 58%, transparent);
       pointer-events: none;
     }
 
@@ -144,6 +145,7 @@
       left: 0;
       bottom: var(--ground);
       width: 100%;
+      transform: translateX(var(--start));
       color: var(--coat);
       opacity: var(--depth);
       animation: cross-hero var(--crossing) linear var(--offset) infinite;
@@ -199,7 +201,7 @@
     .walker-arm:last-child { z-index: 1; filter: brightness(1.22); }
 
     @keyframes cross-hero {
-      from { transform: translateX(-44px); }
+      from { transform: translateX(-60px); }
       to { transform: translateX(100%); }
     }
 
@@ -213,7 +215,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-crowd { display: none; }
+      .walker-arm { transform: rotate(15deg); }
+      .walker-leg:nth-child(even) { transform: rotate(-12deg); }
+      .walker-leg:nth-child(odd) { transform: rotate(12deg); }
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
       .reveal { opacity: 1; transform: none; }
     }
@@ -294,19 +298,38 @@
       <div class="absolute inset-0 bg-gradient-to-r from-wood-800/90 via-wood-800/65 to-wood-800/20"></div>
       <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-cream to-transparent"></div>
       <div class="hero-crowd" aria-hidden="true">
-        <div class="hero-walker" style="--ground: 28px; --coat: #6B5242; --depth: .52; --size: .72; --crossing: 34s; --offset: -6s;"></div>
-        <div class="hero-walker" style="--ground: 22px; --coat: #945520; --depth: .58; --size: .82; --crossing: 29s; --offset: -8s;"></div>
-        <div class="hero-walker" style="--ground: 12px; --coat: #3B2A1F; --depth: .72; --size: 1; --crossing: 25s; --offset: -9s;"></div>
-        <div class="hero-walker" style="--ground: 8px; --coat: #6B5242; --depth: .7; --size: 1.06; --crossing: 32s; --offset: -22s;"></div>
-      </div>
-      <template id="hero-walker-template">
+        <div class="hero-walker" style="--ground: 28px; --coat: #6B5242; --depth: .77; --size: .88; --crossing: 27s; --offset: -4s; --start: 12%;">
         <span class="walker-body">
           <span class="walker-limb walker-arm"></span>
           <span class="walker-limb walker-leg"></span>
           <span class="walker-limb walker-leg"></span>
           <span class="walker-limb walker-arm"></span>
         </span>
-      </template>
+        </div>
+        <div class="hero-walker" style="--ground: 22px; --coat: #945520; --depth: .86; --size: 1; --crossing: 23s; --offset: -5s; --start: 78%;">
+        <span class="walker-body">
+          <span class="walker-limb walker-arm"></span>
+          <span class="walker-limb walker-leg"></span>
+          <span class="walker-limb walker-leg"></span>
+          <span class="walker-limb walker-arm"></span>
+        </span>
+        </div>
+        <div class="hero-walker" style="--ground: 12px; --coat: #3B2A1F; --depth: .94; --size: 1.24; --crossing: 21s; --offset: -8s; --start: 34%;">
+        <span class="walker-body">
+          <span class="walker-limb walker-arm"></span>
+          <span class="walker-limb walker-leg"></span>
+          <span class="walker-limb walker-leg"></span>
+          <span class="walker-limb walker-arm"></span>
+        </span>
+        </div>
+        <div class="hero-walker" style="--ground: 8px; --coat: #6B5242; --depth: .9; --size: 1.14; --crossing: 25s; --offset: -10s; --start: 58%;"></div>
+        <span class="walker-body">
+          <span class="walker-limb walker-arm"></span>
+          <span class="walker-limb walker-leg"></span>
+          <span class="walker-limb walker-leg"></span>
+          <span class="walker-limb walker-arm"></span>
+        </span>
+        </div>
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-32 w-full">
         <div class="max-w-2xl text-cream">
@@ -777,10 +800,6 @@
        ========================================================= -->
   <script>
   (function () {
-    const walkerTemplate = document.getElementById('hero-walker-template');
-    document.querySelectorAll('.hero-walker').forEach(walker => {
-      walker.append(walkerTemplate.content.cloneNode(true));
-    });
     'use strict';
 
     /* ---------- 圖片 ---------- */
