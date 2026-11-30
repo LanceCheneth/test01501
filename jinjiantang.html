@@ -125,7 +125,95 @@
       }
     }
 
+    .hero-section {
+      position: relative;
+      min-height: 100svh;
+      overflow: hidden;
+    }
+
+    .hero-crowd {
+      position: absolute;
+      inset: auto 0 0;
+      height: 7rem;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hero-walker {
+      position: absolute;
+      left: 0;
+      bottom: var(--ground);
+      width: 100%;
+      color: var(--coat);
+      opacity: var(--depth);
+      animation: cross-hero var(--crossing) linear var(--offset) infinite;
+    }
+
+    .hero-walker:nth-child(even) { animation-direction: reverse; }
+    .hero-walker:nth-child(even) .walker-body { scale: calc(-1 * var(--size)) var(--size); }
+
+    .walker-body {
+      position: relative;
+      display: block;
+      width: 26px;
+      height: 68px;
+      scale: var(--size);
+      transform-origin: bottom center;
+      animation: walker-bob .48s ease-in-out infinite alternate;
+    }
+
+    .walker-body::before, .walker-body::after, .walker-limb {
+      position: absolute;
+      background: currentColor;
+    }
+
+    .walker-body::before {
+      content: "";
+      top: 0;
+      left: 8px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+
+    .walker-body::after {
+      content: "";
+      top: 15px;
+      left: 5px;
+      width: 17px;
+      height: 29px;
+      border-radius: 8px 8px 5px 5px;
+    }
+
+    .walker-limb {
+      left: 10px;
+      width: 6px;
+      border-radius: 5px;
+      transform-origin: center 3px;
+      animation: walker-stride .96s ease-in-out infinite alternate;
+    }
+
+    .walker-leg { top: 37px; height: 30px; }
+    .walker-arm { top: 19px; height: 22px; }
+    .walker-limb:nth-child(even) { animation-direction: alternate-reverse; }
+    .walker-arm:last-child { z-index: 1; filter: brightness(1.22); }
+
+    @keyframes cross-hero {
+      from { transform: translateX(-44px); }
+      to { transform: translateX(100%); }
+    }
+
+    @keyframes walker-bob {
+      to { transform: translateY(-2px); }
+    }
+
+    @keyframes walker-stride {
+      from { transform: rotate(-24deg); }
+      to { transform: rotate(24deg); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
+      .hero-crowd { display: none; }
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
       .reveal { opacity: 1; transform: none; }
     }
@@ -199,12 +287,26 @@
     <!-- =========================================================
          2. HERO SECTION
          ========================================================= -->
-    <section class="relative min-h-[100svh] flex items-center overflow-hidden" aria-label="主視覺">
+    <section class="hero-section flex items-center" aria-label="主視覺">
       <img src="https://i.postimg.cc/j2YmMLV1/Chat-GPT-Image-2026nian8yue9ri-xia-wu06-20-57.png"
            alt="金煎堂主視覺海報" onerror="imgFallback(this)"
            class="absolute inset-0 w-full h-full object-cover" fetchpriority="high" />
       <div class="absolute inset-0 bg-gradient-to-r from-wood-800/90 via-wood-800/65 to-wood-800/20"></div>
       <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-cream to-transparent"></div>
+      <div class="hero-crowd" aria-hidden="true">
+        <div class="hero-walker" style="--ground: 28px; --coat: #6B5242; --depth: .52; --size: .72; --crossing: 34s; --offset: -6s;"></div>
+        <div class="hero-walker" style="--ground: 22px; --coat: #945520; --depth: .58; --size: .82; --crossing: 29s; --offset: -8s;"></div>
+        <div class="hero-walker" style="--ground: 12px; --coat: #3B2A1F; --depth: .72; --size: 1; --crossing: 25s; --offset: -9s;"></div>
+        <div class="hero-walker" style="--ground: 8px; --coat: #6B5242; --depth: .7; --size: 1.06; --crossing: 32s; --offset: -22s;"></div>
+      </div>
+      <template id="hero-walker-template">
+        <span class="walker-body">
+          <span class="walker-limb walker-arm"></span>
+          <span class="walker-limb walker-leg"></span>
+          <span class="walker-limb walker-leg"></span>
+          <span class="walker-limb walker-arm"></span>
+        </span>
+      </template>
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-32 w-full">
         <div class="max-w-2xl text-cream">
@@ -675,6 +777,10 @@
        ========================================================= -->
   <script>
   (function () {
+    const walkerTemplate = document.getElementById('hero-walker-template');
+    document.querySelectorAll('.hero-walker').forEach(walker => {
+      walker.append(walkerTemplate.content.cloneNode(true));
+    });
     'use strict';
 
     /* ---------- 圖片 ---------- */
